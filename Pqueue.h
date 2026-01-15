@@ -9,7 +9,8 @@
  * (c) copyright 2018, James Shockey - all rights reserved
  * 
  * */
-
+#ifndef _PQUEUE_H
+#define _PQUEUE_H
 struct node
 {
 	int priority;
@@ -37,4 +38,5 @@ class PQueue
 	void display();
 
 
-};
+}; 
+#endif /* _PQUEUE_H */

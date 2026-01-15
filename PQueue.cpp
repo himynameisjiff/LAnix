@@ -28,7 +28,26 @@
 */
 void PQueue::push(void *item, int priority)
 {
-	/* Your code here */
+	node* temp = new node;
+	temp->priority = priority;
+	temp->data = item;
+	temp->link = NULL;
+
+	/* If queue is empty or new node has higher priority than front, insert at front */
+	if (front == NULL || priority > front->priority) {
+		temp->link = front;
+		front = temp;
+		return;
+	}
+
+	/* Otherwise find insertion point: after nodes with priority >= new priority */
+	node* curr = front;
+	while (curr->link != NULL && curr->link->priority >= priority) {
+		curr = curr->link;
+	}
+
+	temp->link = curr->link;
+	curr->link = temp;
 }
 
 /*
@@ -36,14 +55,22 @@ void PQueue::push(void *item, int priority)
  */
 void* PQueue::top()
 {
-	/* Your code here */
+	if (front == NULL) {
+		return NULL;
+	}
+	return front->data;
 }
 /*
  * Delete from Priority Queue
  */
 void PQueue::pop()
 {
-	/* Your code here */
+	if (front == NULL) {
+		return;
+	}
+	node* temp = front;
+	front = front->link;
+	delete temp;
 }
 
 /*
@@ -52,7 +79,11 @@ void PQueue::pop()
 void PQueue::display()
 {
 
-	/* Your code here */
+	node* ptr = front;
+	if (ptr == NULL) {
+		std::cout << "Empty" << std::endl;
+		return;
+	}
 	
 	/* Use the following out command for the data */
 	std::cout<<ptr->priority<<" "<<(char*)ptr->data<<std::endl;
